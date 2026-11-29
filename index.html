@@ -192,7 +192,8 @@ const SETTINGS_DEF=[
 {key:'allowChangeVote',label:'السماح بتغيير التصويت قبل إغلاقه',type:'toggle',def:true},
 {key:'discussSec',label:'مدة النقاش (ثانية)',type:'number',min:30,max:900,step:30,def:180},
 {key:'voteSec',label:'مدة التصويت (ثانية)',type:'number',min:15,max:300,step:15,def:60},
-{key:'nightSec',label:'وقت اختيار الأدوار الليلية (ثانية)',type:'number',min:10,max:120,step:5,def:30,hint:'عند انتهاء الوقت يُعدّ الاختيار تخطياً بلا فعل.'},
+{key:'nightSec',label:'وقت اغتيال المافيا (ثانية)',type:'number',min:10,max:120,step:5,def:30,hint:'عند انتهاء الوقت يُعدّ الاختيار تخطياً بلا فعل.'},
+{key:'roleSec',label:'وقت باقي الأدوار الليلية (ثانية)',type:'number',min:5,max:60,step:1,def:10,hint:'يُطبَّق على كل بطاقة غير المافيا. الخطوة الوهمية تقصر عشوائياً حتى ثانيتين.'},
 {key:'closeSec',label:'مهلة إغماض العينين بين الأدوار الليلية (ثانية)',type:'number',min:0,max:15,step:1,def:4,hint:'تنتظر اللعبة هذه المدة بعد «التالي» قبل أن يبدأ صوت الدور التالي. صفر يلغي المهلة.'},
 {key:'vib',label:'الاهتزاز (كشف البطاقة، الإعلانات، آخر 5 ثوانٍ)',type:'toggle',def:true},
 {key:'wake',label:'إبقاء الشاشة مضاءة أثناء المباراة',type:'toggle',def:true},
@@ -312,7 +313,7 @@ class AudioManager{
 // بيانات الأدوار مستقلة عن الواجهات. max = أقصى عدد مسموح من الدور في المباراة.
 const TEAMS={mafia:'فريق المافيا',citizens:'فريق المواطنين',solo:'دور مستقل'};
 const ROLES=[
-{id:'sheikh_mafia',name:'شيخ المافيا',team:'mafia',glyph:'♛',max:1,ability:'قائد المافيا. يشارك في اختيار ضحية الليل. نتيجة التحقيق فيه تحددها إعدادات المباراة.'},
+{id:'sheikh_mafia',name:'شيخ المافيا',team:'mafia',glyph:'♛',max:1,ability:'قائد المافيا. يشارك في اختيار ضحية الليل. نتيجة التحقيق فيه تحددها إعدادات المباراة. إن قُتل أو أُقصي تنتقل هذه الصفة إلى مافيا حي آخر.'},
 {id:'silencer',name:'مافيا التسكيت',team:'mafia',glyph:'⌁',max:15,ability:'يشارك في اختيار ضحية الليل، ثم يختار لاعباً يُسكت في النهار التالي. المسكوت عنه يصوّت ولا يتكلم.'},
 {id:'mafia',name:'مافيا عادي',team:'mafia',glyph:'✦',max:15,ability:'يشارك في اختيار ضحية الليل ولا يملك قدرة إضافية.'},
 {id:'sheikh_citizens',name:'شيخ المواطنين',team:'citizens',glyph:'☾',max:1,ability:'يحقق ليلاً مع لاعب حي، ويعرف فقط هل هو من المافيا أم لا، دون معرفة دوره.'},
@@ -335,8 +336,15 @@ function checkWin(players,mafiaStart,s={}){
  let th=mafiaStart;if(m===1&&s.loneMafiaEarlyWin)th=Math.max(th,2);
  return o<=th?'mafia':null;
 }
-function investigate(target,s={},rand=Math.random){
- if(target.roleId==='sheikh_mafia'){const r=s.sheikhMafiaResult||'mafia';return r==='random'?(rand()<.5?'mafia':'innocent'):r}
+// حامل صفة شيخ المافيا: الشيخ إن كان حياً، وإلا أول مافيا حي (تنتقل الصفة إليه). بلا شيخ في المباراة لا وراثة.
+function sheikhHolder(players){
+ if(!players.some(p=>p.roleId==='sheikh_mafia'))return null;
+ const s=players.find(p=>p.roleId==='sheikh_mafia'&&p.alive);if(s)return s.name;
+ const h=players.find(p=>p.alive&&isMafia(p));return h?h.name:null;
+}
+function investigate(target,s={},rand=Math.random,players=null){
+ const isSh=players?sheikhHolder(players)===target.name:target.roleId==='sheikh_mafia';
+ if(isSh){const r=s.sheikhMafiaResult||'mafia';return r==='random'?(rand()<.5?'mafia':'innocent'):r}
  return isMafia(target)?'mafia':'innocent';
 }
 
@@ -408,7 +416,7 @@ class GameEngine{
   need(sil.length<=this._living('silencer').length,'عدد التسكيت أكبر من مافيا التسكيت الأحياء.');sil.forEach(n=>this._alive(n));
   let det=null;
   if(a.detectiveTarget){const d=this._living('sheikh_citizens')[0];need(d,'لا شيخ مواطنين حي.');need(a.detectiveTarget!==d.name,'لا يحقق في نفسه.');
-   const t=this._alive(a.detectiveTarget);const r=a.detectiveResult||investigate(t,S.settings);det={target:t.name,result:r,cue:r==='mafia'?'detectiveMafia':'detectiveInnocent'}}
+   const t=this._alive(a.detectiveTarget);const r=a.detectiveResult||investigate(t,S.settings,Math.random,S.players);det={target:t.name,result:r,cue:r==='mafia'?'detectiveMafia':'detectiveInnocent'}}
   if(a.sniperTarget){const sn=this._living('sniper')[0];need(sn,'لا قناص حي.');need(!S.sniperUsed,'استُخدمت الطلقة.');need(a.sniperTarget!==sn.name,'لا يطلق على نفسه.');this._alive(a.sniperTarget)}
   const prot=[...docs];let mafiaOk=null;const hits=[];
   const attack=(n,src)=>{const i=prot.indexOf(n);if(i>=0){prot.splice(i,1);return false}hits.push([n,src]);return true};
@@ -710,24 +718,30 @@ pass:c=>({title:'كشف الأدوار',back:'/create',html:'<div id="p"></div>'
 
 /* ==== js/engine/nightFlow.js ==== */
 // يبني خطوات الليل (نقية، بلا DOM) من حالة المحرك. تُعرض الخطوات في الواجهة بالترتيب.
-// الأدوار الميتة (أو الطلقة المستهلكة) تُنادى كالمعتاد بخطوة وهمية لا أثر لها، حتى لا يُكشف موتها بالصمت.
+// الدور الميت: إن كان الكشف «فوراً» يُحذف من الليل كلياً (دوره معروف)، وإلا تبقى خطوة وهمية بمؤقت عشوائي وتتقدم تلقائياً.
 function buildNight(S){
  const has=r=>S.players.some(p=>p.roleId===r),liv=r=>S.players.filter(p=>p.alive&&p.roleId===r);
+ const tot=r=>S.players.filter(p=>p.roleId===r).length;
+ const rv=(S.settings?.revealOnDeath||'now')==='now';
+ const ns=+S.settings?.nightSec>0?+S.settings.nightSec:30,rs=+S.settings?.roleSec>0?+S.settings.roleSec:10;
+ const rnd=()=>Math.max(3,rs-Math.floor(Math.random()*3));
  const all=S.players.filter(p=>p.alive).map(p=>p.name),but=n=>all.filter(x=>x!==n);
  // قائمتا الضحية والتسكيت بلا أسماء المافيا (والخطوة الوهمية لها القائمة نفسها فلا يُكشف شيء)
  const nonMafia=S.players.filter(p=>p.alive&&!isMafia(p)).map(p=>p.name);
- // خطوة نصية صامتة بعد انتهاء دور غير المافيا: لا تتقدم إلا بضغط اللاعب، ثم يبدأ الصوت التالي
- const close=role=>({t:'close',role,text:`${roleById(role).name}: أنهيتَ دورك. اضغط «التالي» ثم أغمض عينيك.`});
- const st=[{t:'cue',cue:'nightStart'},{t:'cue',cue:'mafiaWake'},{t:'pick',key:'mafiaTarget',cue:'mafiaChoose',prompt:'اختاروا ضحيتكم',options:nonMafia},{t:'cue',cue:'mafiaSleep'}];
- const multi=(role,key,cue,prompt,opts)=>{if(!has(role))return;st.push({t:'cue',cue});const L=liv(role);
-  if(!L.length)st.push({t:'pick',key,multi:true,prompt,options:opts,dummy:true});
-  else L.forEach(p=>st.push({t:'pick',key,multi:true,prompt,options:opts}));st.push(close(role))};
+ // خطوة نصية صامتة بعد انتهاء دور غير المافيا؛ بعد الخطوة الوهمية (auto) تتقدم وحدها دون ضغط
+ const close=(role,auto)=>({t:'close',role,auto:!!auto,text:`${roleById(role).name}: أنهيتَ دورك. اضغط «التالي» ثم أغمض عينيك.`});
+ const st=[{t:'cue',cue:'nightStart'},{t:'cue',cue:'mafiaWake'},{t:'pick',key:'mafiaTarget',cue:'mafiaChoose',prompt:'اختاروا ضحيتكم',options:nonMafia,sec:ns},{t:'cue',cue:'mafiaSleep'}];
+ const multi=(role,key,cue,prompt,opts)=>{if(!has(role))return;const L=liv(role),dead=tot(role)-L.length;
+  if(!L.length&&rv)return;st.push({t:'cue',cue});
+  L.forEach(()=>st.push({t:'pick',key,multi:true,prompt,options:opts,sec:rs}));
+  if(!rv)for(let k=0;k<dead;k++)st.push({t:'pick',key,multi:true,prompt,options:opts,dummy:true,sec:rnd()});
+  st.push(close(role,!rv&&dead>0))};
  multi('silencer','silencerTargets','silencerWake','اختر من تُسكته',nonMafia);
  multi('doctor','doctorTargets','doctorWake','اختر من تحميه',all);
- if(has('sheikh_citizens')){st.push({t:'cue',cue:'detectiveWake'});const d=liv('sheikh_citizens')[0];
-  st.push({t:'pick',key:'detectiveTarget',prompt:'اختر من تحقق معه',options:d?but(d.name):all.slice(1),dummy:!d});st.push(close('sheikh_citizens'))}
- if(has('sniper')){st.push({t:'cue',cue:'sniperWake'});const s=liv('sniper')[0],live=!!s&&!S.sniperUsed;
-  st.push({t:'pick',key:'sniperTarget',prompt:'هل تطلق الليلة؟ اختر هدفك أو تخطَّ',options:s?but(s.name):all.slice(1),skip:true,dummy:!live});st.push(close('sniper'))}
+ if(has('sheikh_citizens')){const d=liv('sheikh_citizens')[0];if(d||!rv){st.push({t:'cue',cue:'detectiveWake'});
+  st.push({t:'pick',key:'detectiveTarget',prompt:'اختر من تحقق معه',options:d?but(d.name):all.slice(1),dummy:!d,sec:d?rs:rnd()});st.push(close('sheikh_citizens',!d))}}
+ if(has('sniper')){const s=liv('sniper')[0],live=!!s&&!S.sniperUsed;if(s||!rv){st.push({t:'cue',cue:'sniperWake'});
+  st.push({t:'pick',key:'sniperTarget',prompt:'هل تطلق الليلة؟ اختر هدفك أو تخطَّ',options:s?but(s.name):all.slice(1),skip:true,dummy:!live,sec:live?rs:rnd()});st.push(close('sniper',!live))}}
  st.push({t:'cue',cue:'nightEnd'});return st;
 }
 class NightFlow{
@@ -738,7 +752,7 @@ class NightFlow{
  // يسجل جواب خطوة الاختيار؛ الخطوة الوهمية تتجاهل الجواب.
  answer(v){const s=this.step;if(s?.t!=='pick')return;
   if(!s.dummy&&v){if(s.multi)this.a[s.key].push(v);else this.a[s.key]=v;
-   if(s.key==='detectiveTarget'){const p=this.S.players.find(x=>x.name===v),r=investigate(p,this.S.settings);this.a.detectiveResult=r;
+   if(s.key==='detectiveTarget'){const p=this.S.players.find(x=>x.name===v),r=investigate(p,this.S.settings,Math.random,this.S.players);this.a.detectiveResult=r;
     this.steps.splice(this.i+1,0,{t:'result',target:v,result:r})}}
   this.i++}
  actions(){return this.a}
@@ -777,9 +791,10 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="sc" c
    if(st.t==='cue'){show(`<div class="pass"><p class="note">الراوي</p><div class="say">${AUDIO_MAP[st.cue][1]}</div><button class="btn primary" id="nx">التالي</button></div>`);
     const my=tok,adv=()=>st.cue==='mafiaSleep'?gap(()=>{flow.next();step()}):(flow.next(),step());c.audio.play(st.cue).then(()=>{if(my===tok&&!c.audio.muted&&c.audio.status[st.cue]==='ok')adv()});
     root.querySelector('#nx').onclick=()=>{c.audio.stop();adv()}}
+   else if(st.t==='close'&&st.auto){gap(()=>{flow.next();step()})}
    else if(st.t==='close'){show(`<div class="pass"><p class="note">الراوي</p><div class="say">${esc(st.text)}</div><button class="btn primary" id="nx">التالي</button></div>`);
     root.querySelector('#nx').onclick=()=>gap(()=>{flow.next();step()})}
-   else if(st.t==='pick'){const ns=+S().settings.nightSec>0?+S().settings.nightSec:0;opts(st.options,st.prompt,st.skip?'لن أطلق الليلة':'',v=>{flow.answer(v);step()},'',ns);if(st.cue)c.audio.play(st.cue)}
+   else if(st.t==='pick'){opts(st.options,st.prompt,st.skip?'لن أطلق الليلة':'',v=>{flow.answer(v);step()},'',st.sec||0);if(st.cue)c.audio.play(st.cue)}
    else{show(`<div class="pass"><div class="say">${nm(st.target)}: ${st.result==='mafia'?'من المافيا':'ليس من المافيا'}</div><button class="btn primary" id="nx">التالي</button></div>`);
     root.querySelector('#nx').onclick=()=>{c.audio.stop();flow.next();step()}}};
   const resolve=()=>{let rep;try{rep=E.resolveNight(flow.actions())}catch(e){c.toast(e.message);return}save();announce(rep,'ماذا حدث في الليل')};
