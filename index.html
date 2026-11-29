@@ -80,6 +80,99 @@ details.panel>summary{cursor:pointer;list-style:none;min-height:44px}
 details.panel>summary::-webkit-details-marker{display:none}
 details.panel[open]>summary{margin-bottom:8px}
 
+/* ===== المرحلة 9: الهوية والانتقالات ===== */
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes enterL{from{opacity:0}to{opacity:1}}
+@keyframes pop{50%{transform:scale(1.06)}}
+@keyframes flip{from{transform:rotateY(90deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fill{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes beat{50%{transform:scale(1.07)}}
+.pass{animation:enter .22s ease-out}
+.btn,.opt,.card,.back{transition:transform .12s,filter .12s,background .2s,border-color .2s,box-shadow .2s}
+.btn:active,.opt:active,.card:active,.back:active{transform:scale(.96);filter:brightness(1.2)}
+.btn[disabled]:active{transform:none;filter:none}
+.opt{display:flex;align-items:center;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.opt.on{animation:pop .25s;box-shadow:inset 0 0 0 2px var(--gold),0 0 14px rgba(230,178,76,.35)}
+.av::before{content:attr(data-i);display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:hsl(var(--h,200) 42% 34%);border:1px solid hsl(var(--h,200) 50% 55%);color:#fff;font-size:.8em;line-height:1;flex:none}
+b.av,span.av{display:inline-flex;align-items:center;gap:8px}
+.name.av{display:flex;flex-direction:column;align-items:center;gap:8px}.name.av::before{width:2.2em;height:2.2em;font-size:.9em}
+.tw{position:relative;width:140px;height:140px;margin:10px auto}
+.tw svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tw circle{fill:none;stroke-width:3}.tw .bg{stroke:var(--stone2)}
+.tw .fg{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - 100*var(--p,1));transition:stroke-dashoffset 1s linear,stroke .3s}
+.tw .timer{position:absolute;inset:0;margin:0;display:grid;place-items:center;font-size:1.7rem;line-height:1.1;text-align:center;padding:0 16px}
+.tw.low .fg{stroke:var(--ember)}.tw.low .timer{color:#f0a79f}.tw.low{animation:beat 1s ease-in-out infinite}
+.sc{margin:0 -16px 6px}.sc[hidden]{display:none}.sc .scene{height:140px;border-radius:0 0 var(--r) var(--r)}
+.scene .sd,.scene .sun,.scene .cl,.scene .moon,.scene .wn{transition:opacity 1.2s ease,transform 1.4s ease}
+.scene .hl,.scene .hl2{transition:fill 1.2s}
+.scene .sd,.scene .cl{opacity:0}.scene .sun{opacity:0;transform:translateY(90px)}
+.scene .wn{opacity:.9;transition-delay:var(--d,0s)}
+.scene[data-m=day] .sd{opacity:1}.scene[data-m=day] .cl{opacity:.8}.scene[data-m=day] .sun{opacity:1;transform:none}
+.scene[data-m=day] .moon{opacity:0;transform:translateY(90px)}.scene[data-m=day] .wn{opacity:.12}
+.scene[data-m=day] .glow{animation:none;opacity:.15}
+.scene[data-m=day] .hl{fill:#4a5b73}.scene[data-m=day] .hl2{fill:#34445b}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+body::before{background:radial-gradient(110% 60% at 50% 0,rgba(30,64,120,.45),transparent 70%)}
+body::after{background:linear-gradient(rgba(232,178,90,.22),transparent 55%),radial-gradient(70% 30% at 50% 100%,rgba(190,190,200,.14),transparent)}
+body[data-ph=night]::before,body[data-ph=day]::after{opacity:1}
+.rcw{perspective:900px;overflow:hidden;padding:44px 16px;margin:-44px -16px;pointer-events:none}.rolecard.flip{animation:flip .5s cubic-bezier(.2,.8,.2,1)}
+.rolecard.t-mafia{border-color:var(--ember);box-shadow:0 0 38px rgba(180,69,58,.6),inset 0 0 28px rgba(180,69,58,.25)}.rolecard.t-mafia .g{color:#d9685c}
+.rolecard.t-citizens{border-color:var(--leaf);box-shadow:0 0 38px rgba(79,143,134,.55),inset 0 0 28px rgba(79,143,134,.22)}.rolecard.t-citizens .g{color:#7fc4ba}
+.rolecard.t-solo{border-color:var(--violet);box-shadow:0 0 38px rgba(138,111,176,.6),inset 0 0 28px rgba(138,111,176,.25)}.rolecard.t-solo .g{color:#b79adb}
+.hold{position:relative;flex-direction:column;gap:6px}
+.hold .ring{width:58px;height:58px;transform:rotate(-90deg)}.hold .ring circle{fill:none;stroke-width:3}.hold .ring .bg{stroke:var(--stone2)}
+.hold .ring .fg{stroke:var(--gold);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.hold.on .ring .fg{animation:fill .6s linear forwards}
+[data-fx=light] .pass{animation-name:enterL}[data-fx=light] .rolecard.flip{animation-name:fade}
+[data-fx=light] .glow,[data-fx=light] .fog,[data-fx=light] .tw.low,[data-fx=light] .opt.on{animation:none}
+[data-fx=light] .scene *{transition-duration:.01s!important}
+[data-fx=off] *,[data-fx=off] *::before,[data-fx=off] *::after{animation:none!important;transition:none!important}
+/* ===== المرحلة 10: لحظات الدراما ===== */
+@keyframes evIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes sweep{from{transform:scaleX(0)}}
+@keyframes ash{to{background:#2a2e35;border-color:#4a4f58;color:#8a8f98}}
+@keyframes aim{from{transform:translateY(-50%) scale(4);opacity:0}70%{opacity:1}to{transform:translateY(-50%) scale(1)}}
+@keyframes flash{from{opacity:.7}to{opacity:0}}
+@keyframes stamp{from{transform:scale(2.5) rotate(-25deg);opacity:0}}
+@keyframes sunup{from{transform:translateY(100%)}}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes swing{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes bar{from{transform:scaleX(0)}}
+@keyframes slash{from{transform:translateX(60px) rotate(-70deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{10%{opacity:.85}to{transform:translate(20px,-105vh);opacity:0}}
+@keyframes fall{10%{opacity:1}to{transform:translateY(105vh) rotate(540deg);opacity:.8}}
+.evt{position:relative;overflow:hidden;animation:evIn .5s ease-out both;animation-delay:calc(var(--i,0)*.9s)}
+.k-kill{animation:evIn .5s ease-out both,ash 1.2s ease-in both;animation-delay:calc(var(--i,0)*.9s),calc(var(--i,0)*.9s + 1s)}
+.k-kill::after{content:"";position:absolute;inset-inline:0;top:50%;height:2px;background:var(--ember);box-shadow:0 0 8px var(--ember);transform-origin:100% 50%;animation:sweep .6s ease-out both;animation-delay:calc(var(--i,0)*.9s + .4s)}
+.k-sniper::before{content:"⌖";position:absolute;inset-inline-end:10px;top:50%;font-size:2rem;color:var(--ember);animation:aim .9s ease-in both;animation-delay:calc(var(--i,0)*.9s + .3s)}
+.k-sniper::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash .3s ease-out both;animation-delay:calc(var(--i,0)*.9s + 1.1s)}
+.k-vote{animation:flip .6s both;animation-delay:calc(var(--i,0)*.9s)}
+.k-save{border-color:var(--leaf)}
+.shield{display:inline-block;width:1.2em;height:1.4em;background:var(--leaf);clip-path:polygon(50% 0,100% 18%,90% 70%,50% 100%,10% 70%,0 18%);margin-inline-end:8px;vertical-align:middle;animation:beat 1.2s ease-in-out 3}
+.wax{display:inline-grid;place-items:center;width:1.8em;height:1.8em;border-radius:50%;background:#8c2f2a;color:#f0c35e;margin-inline-end:8px;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*.9s + .3s)}
+.k-dawn::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(230,178,76,.35),transparent);animation:sunup 1.6s ease-out both}
+.rv{display:inline-block;animation:flip .6s both;animation-delay:calc(var(--i,0)*.9s + .8s)}
+.vr{position:relative}.bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold);transform-origin:100% 50%;transform:scaleX(var(--w,0));animation:bar .8s ease-out}
+.tie .panel{animation:shake .5s .2s}.bal{font-size:2.4rem;color:var(--gold);animation:swing 1s ease-in-out 2}
+.sword{font-size:3rem;color:var(--gold);animation:slash .7s ease-out both}
+.gb{color:var(--gold);text-shadow:0 0 8px rgba(230,178,76,.6);display:inline-block;animation:stamp .5s both}
+.x3{display:inline-block;color:#1a1205;background:var(--gold);border-radius:12px;padding:0 8px;font-size:.9rem;animation:beat 1.4s ease-in-out infinite}
+.pts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.pt{position:absolute;bottom:-10px;left:var(--x);width:4px;height:4px;border-radius:50%;background:#ffb25c;opacity:0;animation:rise var(--d) linear var(--l) infinite}
+.pt.em{background:#e8643c}.pt.gd{background:#f0c35e}
+.pt.cf{bottom:auto;top:-12px;width:7px;height:11px;border-radius:2px;background:hsl(var(--c) 80% 60%);animation:fall var(--d) linear var(--l) infinite}
+body.hid .pt{animation-play-state:paused}
+body[data-ph=end-mafia]::before{opacity:1;background:radial-gradient(100% 60% at 50% 100%,rgba(180,69,58,.5),transparent 70%)}
+body[data-ph=end-citizens]::after{opacity:1}
+body[data-ph=end-joker]::before{opacity:1;background:radial-gradient(100% 50% at 50% 0,rgba(138,111,176,.45),transparent 70%)}
+.fl{animation:flip .5s both;animation-delay:calc(var(--i,0)*.22s + .6s)}
+.tl .ti{display:flex;gap:10px;align-items:flex-start;margin:6px 0;padding-inline-start:10px;border-inline-start:2px solid var(--stone2);animation:evIn .4s both;animation-delay:calc(var(--i,0)*.12s + 1s)}
+.ic{color:var(--gold);flex:none;width:1.4em;text-align:center}
+[data-fx=light] .evt::before,[data-fx=light] .evt::after,[data-fx=off] .evt::before,[data-fx=off] .evt::after{display:none}
+[data-fx=light] .k-kill,[data-fx=light] .k-vote{animation:evIn .4s both;animation-delay:calc(var(--i,0)*.5s)}
+[data-fx=light] .fl{animation-name:fade}[data-fx=light] .pts,[data-fx=off] .pts{display:none}
+[data-fx=light] .bal,[data-fx=light] .x3,[data-fx=light] .sword{animation:none}
 </style>
 </head>
 <body>
@@ -99,6 +192,7 @@ const SETTINGS_DEF=[
 {key:'voteSec',label:'مدة التصويت (ثانية)',type:'number',min:15,max:300,step:15,def:60},
 {key:'nightSec',label:'وقت اختيار الأدوار الليلية (ثانية)',type:'number',min:10,max:120,step:5,def:30,hint:'عند انتهاء الوقت يُعدّ الاختيار تخطياً بلا فعل.'},
 {key:'closeSec',label:'مهلة إغماض العينين بين الأدوار الليلية (ثانية)',type:'number',min:0,max:15,step:1,def:4,hint:'تنتظر اللعبة هذه المدة بعد «التالي» قبل أن يبدأ صوت الدور التالي. صفر يلغي المهلة.'},
+{key:'vib',label:'الاهتزاز (عند كشف البطاقة)',type:'toggle',def:true},
 {key:'loneMafiaEarlyWin',label:'تفوز المافيا الوحيدة حين يبقى صالحان',type:'toggle',def:false},
 {key:'jokerMode',label:'نمط فوز المهرج',type:'select',opts:[['solo','فوز منفرد تنتهي به المباراة'],['personal','فوز شخصي وتستمر المباراة']],def:'personal'},
 {key:'sheikhMafiaResult',label:'نتيجة التحقيق في شيخ المافيا',type:'select',opts:[['mafia','يظهر مافيا'],['innocent','يظهر بريئاً'],['random','عشوائي']],def:'mafia'}];
@@ -113,6 +207,7 @@ const Storage={
  settings:()=>({...defaults(),...get('settings',{})}),saveSettings:v=>set('settings',v),
  roles:()=>get('roles',{mode:'auto',counts:{}}),saveRoles:v=>set('roles',v),
  muted:()=>get('muted',false),saveMuted:v=>set('muted',v),
+ fx:()=>get('fx',null),saveFx:v=>set('fx',v),
  history:()=>get('history',[]),
  // سجل المباريات: الأحدث أولاً، حد أقصى 50 مباراة، ولا يتكرر المعرّف.
  addHistory(r){const h=get('history',[]).filter(x=>x.id!==r.id);h.unshift(r);return set('history',h.slice(0,50))},
@@ -122,6 +217,22 @@ const Storage={
  match:()=>get('match',null),saveMatch:v=>set('match',v),clearMatch(){try{localStorage.removeItem(P+'match')}catch{}},
  clearAll(){try{Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k))}catch{}}
 };
+
+/* ==== المرحلة 9: مساعدات الواجهة ==== */
+// المؤثرات: full | light | off. إن لم يختر اللاعب شيئاً يُحترم prefers-reduced-motion تلقائياً.
+const fxGet=()=>Storage.fx()||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'full');
+const fxApply=()=>{document.documentElement.dataset.fx=fxGet()};
+// أفاتار: لون ثابت مشتق من الاسم فقط (لا علاقة له بالفريق)، والحرف عبر ::before فلا يتغير نص العنصر.
+const hue=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.codePointAt(0))%360;return h};
+const avA=n=>`data-i="${esc([...String(n)][0]||'?')}" style="--h:${hue(n)}"`;
+// عدّاد بحلقة: الرقم يبقى ظاهراً داخل الحلقة، وآخر 10 ثوانٍ نبض وأحمر.
+const tw=(id,left,total)=>`<div class="tw" style="--p:${total?Math.min(1,left/total):1}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" pathLength="100"/></svg><div class="timer" id="${id}">${fmt(left)}</div></div>`;
+const ring=(id,left,total)=>{const w=document.getElementById(id)?.closest('.tw');if(w){w.style.setProperty('--p',total?Math.max(0,Math.min(1,left/total)):0);w.classList.toggle('low',left>0&&left<=10)}};
+
+// جسيمات خفيفة ثابتة التوزيع (بلا عشوائية): em شرر، gd أضواء ذهبية، cf قصاصات. تُخفى في «خفيفة» و«بلا» وتتوقف عند إخفاء الصفحة.
+const pts=(n,k)=>Array.from({length:n},(_,i)=>`<i class="pt ${k}" style="--x:${(i*37+11)%100}%;--d:${6+(i*7)%6}s;--l:${-(i*1.3)}s;--c:${(i*47)%360}"></i>`).join('');
+const ic=t=>/اغتالته/.test(t)?'✦':/رصاصة/.test(t)?'⌖':/العمدة/.test(t)?'⚜':/المهرج/.test(t)?'☻':/بلا وفيات/.test(t)?'☾':/أخذه/.test(t)?'⚔':/التصويت|نال/.test(t)?'⚖':/فاز/.test(t)?'★':'•';
+const cnt=e=>{const v=+e.dataset.v;if(fxGet()==='off'||!v)return;let i=0;e.textContent=0;const t=setInterval(()=>{e.textContent=Math.min(v,++i);if(i>=v)clearInterval(t)},Math.max(60,600/v))};
 
 /* ==== js/data/audio-map.js ==== */
 // الحدث -> [ملف، نص بديل يُعرض إذا تعذر الملف أو كُتم الصوت، تسمية]
@@ -344,18 +455,20 @@ function bindAudio(root,c){
 
 /* ==== js/ui/scene.js ==== */
 // مشهد القرية الليلية بـ SVG: قمر، قلعة بعيدة، منازل بنوافذ مضيئة، فوانيس متوهجة.
-const win=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="10" rx="1" fill="#e6b24c" opacity=".9"/>`;
+const win=(x,y)=>`<rect class="wn" style="--d:${(x%5)*.15}s" x="${x}" y="${y}" width="7" height="10" rx="1" fill="#e6b24c" opacity=".9"/>`;
 const lamp=(x,y)=>`<g class="glow"><circle cx="${x}" cy="${y}" r="16" fill="url(#lg)"/><circle cx="${x}" cy="${y}" r="3" fill="#ffe3a3"/><path d="M${x} ${y+3}v28" stroke="#1a2433" stroke-width="2"/></g>`;
-const scene=()=>`<svg class="scene" viewBox="0 0 400 250" role="img" aria-label="قرية قديمة ليلاً" xmlns="http://www.w3.org/2000/svg">
+const scene=(m='night')=>`<svg class="scene" data-m="${m}" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 250" role="img" aria-label="قرية قديمة ليلاً" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f17"/><stop offset="1" stop-color="#22314a"/></linearGradient>
 <radialGradient id="lg"><stop offset="0" stop-color="#e6b24c" stop-opacity=".7"/><stop offset="1" stop-color="#e6b24c" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f94b0"/><stop offset=".6" stop-color="#e9c58a"/><stop offset="1" stop-color="#f4dcaa"/></linearGradient>
 <radialGradient id="mg"><stop offset="0" stop-color="#f4e9c8"/><stop offset="1" stop-color="#d9c58a"/></radialGradient></defs>
 <rect width="400" height="250" fill="url(#sky)"/>
-<circle cx="315" cy="52" r="46" fill="#e6b24c" opacity=".07"/><circle cx="315" cy="52" r="20" fill="url(#mg)"/><circle cx="324" cy="47" r="18" fill="#17233a"/>
-<g fill="#0d1521"><path d="M0 170Q90 130 170 160T400 150V250H0z"/>
+<rect class="sd" width="400" height="250" fill="url(#sky2)"/>
+<g class="moon"><circle cx="315" cy="52" r="46" fill="#e6b24c" opacity=".07"/><circle cx="315" cy="52" r="20" fill="url(#mg)"/><circle cx="324" cy="47" r="18" fill="#17233a"/></g><g class="sun"><circle cx="90" cy="58" r="34" fill="#ffe3a3" opacity=".35"/><circle cx="90" cy="58" r="18" fill="#ffd36e"/></g><g class="cl" fill="#fff"><ellipse cx="210" cy="48" rx="30" ry="9"/><ellipse cx="228" cy="42" rx="18" ry="8"/><ellipse cx="320" cy="74" rx="26" ry="8"/></g>
+<g class="hl" fill="#0d1521"><path d="M0 170Q90 130 170 160T400 150V250H0z"/>
 <path d="M92 150V112h8v-10l5-8 5 8v10h8v38zM128 150v-48l6-14 6 14v48zM74 150v-24h10v24z"/>
 <rect x="104" y="125" width="3" height="6" fill="#e6b24c" opacity=".6"/></g>
-<g fill="#0a1018"><path d="M0 250V190l30-25 30 25v-12l28 14 22-22 24 22v-6h40l16-22 20 22v-10l24 14 24-20 24 20 20-12 28 20V250z"/>
+<g class="hl2" fill="#0a1018"><path d="M0 250V190l30-25 30 25v-12l28 14 22-22 24 22v-6h40l16-22 20 22v-10l24 14 24-20 24 20 20-12 28 20V250z"/>
 <path d="M30 230v-26l38-30 38 30v26z"/><path d="M150 230v-34l36-28 36 28v34z"/><path d="M275 230v-30l32-26 32 26v30z"/></g>
 ${win(44,205)}${win(58,205)}${win(172,200)}${win(196,200)}${win(292,203)}${win(314,203)}
 <path d="M0 232Q200 215 400 232V250H0z" fill="#16202f"/>
@@ -457,7 +570,7 @@ const MIN=5,MAX=15;
 const lnk=(h,t,c='')=>`<a class="btn ${c}" href="#/${h}">${t}</a>`;
 const names=c=>Object.entries(c).map(([id,n])=>`${roleById(id).name} ×${n}`).join('، ');
 const views={
-home:c=>({html:`<div class="hero">${scene()}<small>MAFIA</small><h1>قرية الأسرار</h1><p class="note">لعبة مافيا عربية بهاتف واحد. لا حكم بشري، الراوي يتكلم.</p></div>
+home:c=>({html:`<div class="hero">${scene()}<div class="pts" aria-hidden="true">${pts(9,'em')}</div><small>MAFIA</small><h1>قرية الأسرار</h1><p class="note">لعبة مافيا عربية بهاتف واحد. لا حكم بشري، الراوي يتكلم.</p></div>
 ${lnk('create','مباراة جديدة','primary')}${lnk('rules','قواعد اللعبة')}${lnk('gallery','معرض بطاقات الأدوار')}${lnk('settings','الإعدادات')}${lnk('history','سجل المباريات')}${c.embedded?'<button class="btn" data-exit>العودة إلى الألعاب</button>':''}`}),
 
 create:c=>{const n=c.players.length,R=c.roles,counts=resolveCounts(R.mode,R.counts,n),errs=checkSetup(c.players,counts),M=Storage.match(),t=total(counts),G=Storage.game();
@@ -523,9 +636,10 @@ ${lnk('gallery','أدوار اللعبة')}`}),
 gallery:()=>({title:'بطاقات الأدوار',html:`<p class="note">اضغط على البطاقة لعرض قدرتها.</p><div class="grid">${ROLES.map(r=>`<button class="card ${r.team}" aria-expanded="false"><div class="g">${r.glyph}</div><b>${r.name}</b><div class="t">${TEAMS[r.team]}</div><div class="ab">${r.ability}</div></button>`).join('')}</div>`,
  mount(r){r.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)})}}),
 
-settings:c=>({title:'الإعدادات',html:`<div id="s"></div><div class="panel"><h3>اختبار الصوت</h3><p class="note">يشغّل كل حدث على حدة ويفحص وجود الملف في assets/audio/. </p><button class="btn small" id="chk">فحص الملفات</button><div id="al"></div></div>${audioBar(c)}
+settings:c=>({title:'الإعدادات',html:`<div class="panel"><label for="fx">المؤثرات البصرية</label><select id="fx"><option value="full">كاملة</option><option value="light">خفيفة</option><option value="off">بلا</option></select><p class="note">تُطبَّق فوراً وتُحفظ. «بلا» تعطّل كل الحركة.</p></div><div id="s"></div><div class="panel"><h3>اختبار الصوت</h3><p class="note">يشغّل كل حدث على حدة ويفحص وجود الملف في assets/audio/. </p><button class="btn small" id="chk">فحص الملفات</button><div id="al"></div></div>${audioBar(c)}
 <div class="panel"><button class="btn" id="rst">مسح البيانات المحفوظة</button></div>`,
  mount(r){const s=r.querySelector('#s'),S=c.settings;
+  const fx=r.querySelector('#fx');fx.value=fxGet();fx.onchange=()=>{Storage.saveFx(fx.value);fxApply()};
   s.innerHTML=SETTINGS_DEF.map(d=>{let ctl;
    if(d.type==='toggle')ctl=`<button class="sw" role="switch" aria-checked="${S[d.key]}" data-k="${d.key}"></button>`;
    else if(d.type==='select')ctl=`<select data-k="${d.key}">${d.opts.map(([v,l])=>`<option value="${v}" ${S[d.key]===v?'selected':''}>${l}</option>`).join('')}</select>`;
@@ -569,14 +683,14 @@ pass:c=>({title:'كشف الأدوار',back:'/create',html:'<div id="p"></div>'
     p.querySelector('#st').onclick=()=>{c.engine.start(M,M.settings||c.settings);Storage.saveGame(c.engine.toJSON());Storage.clearMatch();c.go('/game')};
     p.querySelector('#nw').onclick=()=>{Storage.clearMatch();c.go('/create')};return}
    const role=roleOf(i);
-   if(st==='pass')p.innerHTML=`<div class="pass">${demo}<h2>مرّر الهاتف إلى</h2><div class="name">${esc(P[i].name)}</div><p class="note">لا ينظر أحد غيره إلى الشاشة.</p><button class="btn primary" id="ready">أنا جاهز</button></div>`;
-   else if(st==='hold')p.innerHTML=`<div class="pass">${demo}<div class="name">${esc(P[i].name)}</div><div class="hold nosel" id="hold">اضغط مطولاً لكشف بطاقتك</div></div>`;
-   else p.innerHTML=`<div class="pass">${demo}<div class="rolecard"><div class="g">${role.glyph}</div><h2>${role.name}</h2><p>${role.ability}</p></div><button class="btn primary" id="hide">إخفاء البطاقة</button></div>`;
+   if(st==='pass')p.innerHTML=`<div class="pass"><div class="pts" aria-hidden="true">${pts(8,'gd')}</div>${demo}<h2>مرّر الهاتف إلى</h2><div class="name av" ${avA(P[i].name)}>${esc(P[i].name)}</div><p class="note">لا ينظر أحد غيره إلى الشاشة.</p><button class="btn primary" id="ready">أنا جاهز</button></div>`;
+   else if(st==='hold')p.innerHTML=`<div class="pass">${demo}<div class="name av" ${avA(P[i].name)}>${esc(P[i].name)}</div><div class="hold nosel" id="hold"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" pathLength="100"/></svg>اضغط مطولاً لكشف بطاقتك</div></div>`;
+   else p.innerHTML=`<div class="pass">${demo}<div class="rcw"><div class="rolecard flip t-${role.team}"><div class="g">${role.glyph}</div><h2>${role.name}</h2><p>${role.ability}</p></div></div><button class="btn primary" id="hide">إخفاء البطاقة</button></div>`;
    if(st==='pass')p.querySelector('#ready').onclick=()=>{st='hold';draw()};
    if(st==='shown')p.querySelector('#hide').onclick=next;
    if(st==='hold'){const h=p.querySelector('#hold');
     h.addEventListener('contextmenu',e=>e.preventDefault());
-    h.addEventListener('pointerdown',()=>{h.classList.add('on');tm=setTimeout(()=>{st='shown';c.audio.play('roleReveal');draw()},600)});
+    h.addEventListener('pointerdown',()=>{h.classList.add('on');tm=setTimeout(()=>{st='shown';if(c.settings.vib!==false)navigator.vibrate?.(35);c.audio.play('roleReveal');draw()},600)});
     ['pointerup','pointerleave','pointercancel'].forEach(ev=>h.addEventListener(ev,()=>{clearTimeout(tm);h.classList.remove('on')}))}};
   // إن غادر اللاعب الصفحة والبطاقة ظاهرة تُخفى ولا يُحتسب كشفه كاملاً.
   const vis=()=>{if(document.hidden&&st==='shown'){st='pass';draw()}};
@@ -625,9 +739,11 @@ class NightFlow{
 const END=['mafiaVictory','citizensVictory','jokerVictory','gameOver'];
 const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 // واجهة سير المباراة: ليل -> إعلان الفجر -> نهار -> تصويت (عدّ تلقائي، تعادل، إعادة) -> ...
-const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></div>'+audioBar(c),
+const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="sc" class="sc" hidden></div><div id="g"></div>'+audioBar(c),
  mount(r){
-  const E=c.engine,root=r.querySelector('#g');
+  const E=c.engine,root=r.querySelector('#g'),scEl=r.querySelector('#sc');let scOn=false;
+  // مشهد القرية المصغّر: يبقى عنصر SVG نفسه فتعمل الانتقالات بين الليل والنهار. null = إخفاؤه (خطوات الاختيار).
+  const SC=m=>{if(!m){scEl.hidden=true;return}document.body.dataset.ph=m;if(!scOn){scEl.innerHTML=scene(m==='night'?'day':'night');scOn=true}scEl.hidden=false;void scEl.offsetWidth;requestAnimationFrame(()=>{const v=scEl.firstChild;if(v)v.dataset.m=m})};
   if(!E.state){const g=Storage.game();if(g)E.load(g)}
   if(!E.state){c.go('/create');return}
   let flow=null,tok=0,timer=null,endCues=[],noticed=false;
@@ -636,10 +752,10 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></
   const show=h=>{clearInterval(timer);timer=null;tok++;root.innerHTML=h};
   const seq=async l=>{for(const k of l)await c.audio.play(k)};
   const opts=(list,prompt,skipLabel,done0,extra='',sec=0)=>{let sel=null;const fin=v=>{clearInterval(timer);timer=null;done0(v)},done=fin;
-   show(`<div class="pass"><h2>${prompt}</h2>${extra}${sec?`<div class="timer" id="ptm">${fmt(sec)}</div>`:''}<div class="opts">${list.map(n=>`<button class="opt" data-n="${esc(n)}">${nm(n)}</button>`).join('')}</div>${skipLabel?`<button class="btn" id="sk">${skipLabel}</button>`:''}<button class="btn primary" id="ok" disabled>تأكيد</button></div>`);
+   show(`<div class="pass"><h2>${prompt}</h2>${extra}${sec?tw('ptm',sec,sec):''}<div class="opts">${list.map(n=>`<button class="opt av" data-n="${esc(n)}" ${avA(n)}>${nm(n)}</button>`).join('')}</div>${skipLabel?`<button class="btn" id="sk">${skipLabel}</button>`:''}<button class="btn primary" id="ok" disabled>تأكيد</button></div>`);
    const ok=root.querySelector('#ok');
    // وقت اختيار الأدوار الليلية: عند انتهائه يُعدّ تخطياً بلا فعل (لا يكشف شيئاً، فالخطوات الوهمية تعمل بالعدّاد نفسه)
-   if(sec){let left=sec;const tm=root.querySelector('#ptm');timer=setInterval(()=>{left--;if(tm)tm.textContent=fmt(Math.max(left,0));if(left<=0){c.toast('انتهى الوقت: عُدّ تخطياً');fin(null)}},1000)}
+   if(sec){let left=sec;const tm=root.querySelector('#ptm');timer=setInterval(()=>{left--;ring('ptm',left,sec);if(tm)tm.textContent=fmt(Math.max(left,0));if(left<=0){c.toast('انتهى الوقت: عُدّ تخطياً');fin(null)}},1000)}
    root.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{root.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');sel=b.dataset.n;ok.disabled=false});
    ok.onclick=()=>done(sel);root.querySelector('#sk')?.addEventListener('click',()=>done(null))};
   // ---- الليل
@@ -647,8 +763,8 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></
   const gap=fn=>{c.audio.stop();let left=Math.max(0,+S().settings.closeSec>=0?+S().settings.closeSec:4);if(!left){fn();return}
    show(`<div class="pass"><div class="say">أغمض عينيك...</div><div class="timer" id="ct">${left}</div></div>`);
    const my=tok;timer=setInterval(()=>{left--;const e=root.querySelector('#ct');if(e)e.textContent=left;if(left<=0&&my===tok){clearInterval(timer);timer=null;fn()}},1000)};
-  const night=()=>{if(S().phase==='idle'){E.startNight();save()}flow=new NightFlow(S());step()};
-  const step=()=>{if(flow.done)return resolve();const st=flow.step;
+  const night=()=>{if(S().phase==='idle'){E.startNight();save()}document.body.dataset.ph='night';flow=new NightFlow(S());step()};
+  const step=()=>{if(flow.done)return resolve();const st=flow.step;SC(st.t==='cue'&&st.cue==='nightStart'?'night':null);
    if(st.t==='cue'){show(`<div class="pass"><p class="note">الراوي</p><div class="say">${AUDIO_MAP[st.cue][1]}</div><button class="btn primary" id="nx">التالي</button></div>`);
     const my=tok,adv=()=>st.cue==='mafiaSleep'?gap(()=>{flow.next();step()}):(flow.next(),step());c.audio.play(st.cue).then(()=>{if(my===tok&&!c.audio.muted&&c.audio.status[st.cue]==='ok')adv()});
     root.querySelector('#nx').onclick=()=>{c.audio.stop();adv()}}
@@ -659,31 +775,34 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></
     root.querySelector('#nx').onclick=()=>{c.audio.stop();flow.next();step()}}};
   const resolve=()=>{let rep;try{rep=E.resolveNight(flow.actions())}catch(e){c.toast(e.message);return}save();announce(rep,'ماذا حدث في الليل')};
   // ---- إعلان نتيجة (فجر / شجاع / تصويت)
-  const announce=(rep,title)=>{const rv=S().settings.revealOnDeath==='now';
-   const dl=rep.deaths.length?rep.deaths.map(n=>`<div class="panel err"><b>${nm(n)}</b>${rv?` — ${role(n)}`:''}</div>`).join(''):'<div class="panel">لم يمت أحد.</div>';
-   show(`<div class="pass"><h2>${title}</h2>${dl}${rep.silenced?.length?`<div class="panel warn">مسكوت عنه اليوم: ${rep.silenced.map(nm).join('، ')}</div>`:''}${rep.jokerWin?`<div class="panel">فاز المهرج ${nm(rep.jokerWin)} فوزاً شخصياً، وتستمر المباراة.</div>`:''}${rep.pending.length?'<div class="panel warn">المواطن الشجاع يختار من يأخذه معه.</div>':''}<button class="btn primary" id="go">متابعة</button></div>`);
+  const announce=(rep,title)=>{document.body.dataset.ph='day';SC(null);const rv=S().settings.revealOnDeath==='now';
+   const F=fates(S());let ei=0;const ev=(k,h,c='')=>`<div class="panel ${c} evt k-${k}" style="--i:${ei++}">${h}</div>`;
+   // أحداث الفجر تظهر واحداً واحداً (تأخير CSS)؛ الدور لا يظهر إلا حسب revealOnDeath
+   const dl=(rep.deaths.length?rep.deaths.map(n=>ev(F[n]?.cause==='sniper'?'sniper':F[n]?.cause==='vote'?'vote':'kill',`<b>${nm(n)}</b>${rv?`<span class="rv"> — ${role(n)}</span>`:''}`,'err')).join(''):ev('dawn','لم يمت أحد.'))
+    +(rep.cues.includes('killFailed')?ev('save','<span class="shield"></span>فشلت محاولة الاغتيال: نجا المستهدف.'):'');
+   show(`<div class="pass"><h2>${title}</h2>${dl}${rep.silenced?.length?ev('seal','<span class="wax">⚜</span>مسكوت عنه اليوم: '+rep.silenced.map(nm).join('، '),'warn'):''}${rep.jokerWin?`<div class="panel">فاز المهرج ${nm(rep.jokerWin)} فوزاً شخصياً، وتستمر المباراة.</div>`:''}${rep.pending.length?'<div class="panel warn">المواطن الشجاع يختار من يأخذه معه.</div>':''}<button class="btn primary" id="go">متابعة</button></div>`);
    const fin=k=>rep.ended&&END.includes(k);endCues=rep.cues.filter(fin);seq(rep.cues.filter(k=>!fin(k)));
    root.querySelector('#go').onclick=()=>{c.audio.stop();route()}};
   const brave=()=>{const by=S().pending[0].by;
-   opts(S().players.filter(p=>p.alive).map(p=>p.name),`المواطن الشجاع ${nm(by)} أُقصي. اختر لاعباً تأخذه معك`,'',t=>{let rep;try{rep=E.bravePick(t)}catch(e){c.toast(e.message);return}save();announce(rep,'اختيار المواطن الشجاع')})};
+   opts(S().players.filter(p=>p.alive).map(p=>p.name),`المواطن الشجاع ${nm(by)} أُقصي. اختر لاعباً تأخذه معك`,'',t=>{let rep;try{rep=E.bravePick(t)}catch(e){c.toast(e.message);return}save();announce(rep,'اختيار المواطن الشجاع')},'<div class="sword" aria-hidden="true">⚔</div>')};
   // ---- النهار
-  const day=()=>{const s=S(),al=s.players.filter(p=>p.alive),dn=s.log.filter(l=>l.night===s.night&&l.type==='death').map(l=>l.name);
+  const day=()=>{SC('day');const s=S(),al=s.players.filter(p=>p.alive),dn=s.log.filter(l=>l.night===s.night&&l.type==='death').map(l=>l.name);
    const may=s.players.find(p=>p.roleId==='mayor'),canMay=may&&may.alive&&!s.mayorRevealed;
-   show(`<div class="pass"><h2>النهار ${s.night}</h2><div class="panel">${dn.length?'سقط الليلة: '+dn.map(nm).join('، '):'لم يمت أحد الليلة.'}</div>${s.silenced.length?`<div class="panel warn">لا يتكلم اليوم: ${s.silenced.map(nm).join('، ')} (يصوّت)</div>`:''}<div class="panel"><b>الأحياء (${al.length})</b><p>${al.map(p=>nm(p.name)).join('، ')}</p></div><div class="timer" id="tm">${fmt(s.settings.discussSec||180)}</div><button class="btn" id="ds">بدء النقاش</button>${canMay?'<button class="btn" id="mayor">كشف بطاقة العمدة</button>':''}${s.mayorRevealed?`<p class="note">العمدة ${nm(may.name)} كشف بطاقته: صوته 3.</p>`:''}<button class="btn primary" id="vt">الانتقال إلى التصويت</button></div>`);
-   root.querySelector('#ds').onclick=e=>{e.target.disabled=true;c.audio.play('discussionStart');let t=s.settings.discussSec||180;const tm=root.querySelector('#tm');
-    timer=setInterval(()=>{t--;tm.textContent=t>0?fmt(t):'انتهى الوقت';if(t<=0){clearInterval(timer);timer=null}},1000)};
+   show(`<div class="pass"><h2>النهار ${s.night}</h2><div class="panel">${dn.length?'سقط الليلة: '+dn.map(nm).join('، '):'لم يمت أحد الليلة.'}</div>${s.silenced.length?`<div class="panel warn">لا يتكلم اليوم: ${s.silenced.map(nm).join('، ')} (يصوّت)</div>`:''}<div class="panel"><b>الأحياء (${al.length})</b><p>${al.map(p=>nm(p.name)+(s.mayorRevealed&&p.roleId==='mayor'?' <span class="gb">⚜</span>':'')).join('، ')}</p></div>${tw('tm',s.settings.discussSec||180,s.settings.discussSec||180)}<button class="btn" id="ds">بدء النقاش</button>${canMay?'<button class="btn" id="mayor">كشف بطاقة العمدة</button>':''}${s.mayorRevealed?`<p class="note"><span class="gb">⚜</span> العمدة ${nm(may.name)} كشف بطاقته: صوته 3. <b class="x3">×3</b></p>`:''}<button class="btn primary" id="vt">الانتقال إلى التصويت</button></div>`);
+   root.querySelector('#ds').onclick=e=>{e.target.disabled=true;c.audio.play('discussionStart');let t=s.settings.discussSec||180;const DT=t,tm=root.querySelector('#tm');
+    timer=setInterval(()=>{t--;ring('tm',t,DT);tm.textContent=t>0?fmt(t):'انتهى الوقت';if(t<=0){clearInterval(timer);timer=null}},1000)};
    root.querySelector('#mayor')?.addEventListener('click',e=>{if(!confirm('هل أنت العمدة؟ سيعرف الجميع هويتك.'))return;
-    try{const n=E.revealMayor();save();e.target.outerHTML=`<p class="note">العمدة ${nm(n)} كشف بطاقته: صوته 3.</p>`}catch(x){c.toast(x.message)}});
+    try{const n=E.revealMayor();save();e.target.outerHTML=`<p class="note"><span class="gb">⚜</span> العمدة ${nm(n)} كشف بطاقته: صوته 3. <b class="x3">×3</b></p>`}catch(x){c.toast(x.message)}});
    root.querySelector('#vt').onclick=()=>{c.audio.stop();c.audio.play('votingStart');vote(1)}};
   // ---- التصويت (المرحلة 5): كل لاعب حي يصوّت بدوره. الأصوات في الذاكرة فقط ولا تُحفظ قبل إغلاق التصويت.
   // يصوّت المسكوت عنه، ولا يصوّت الميت. لا تصويت على النفس. صوت العمدة المكشوف = 3.
   let vtimer=null;const stopVT=()=>{clearInterval(vtimer);vtimer=null};
   const vote=(round=1,cands=null)=>{
    const s=S(),voters=s.players.filter(p=>p.alive).map(p=>p.name),pub=s.settings.publicVote!==false,chg=s.settings.allowChangeVote!==false;
-   const cl=cands||voters,ballots=new Map(),w=n=>E.weight(n);let left=s.settings.voteSec||60,closed=false;
-   const hd=()=>`<div class="timer" id="vtm">${fmt(Math.max(left,0))}</div><p class="note">${round>1?'إعادة التصويت بين: '+cl.map(nm).join('، '):'التصويت'}</p>`;
+   const cl=cands||voters,ballots=new Map(),w=n=>E.weight(n);let left=s.settings.voteSec||60,closed=false;const VT=left;
+   const hd=()=>`${tw('vtm',Math.max(left,0),VT)}<p class="note">${round>1?'إعادة التصويت بين: '+cl.map(nm).join('، '):'التصويت'}</p>`;
    const turn=(i,edit)=>{const v=voters[i];
-    show(`<div class="pass">${hd()}<p class="note">مرّروا الهاتف إلى</p><div class="name">${nm(v)}</div>${w(v)>1?`<p class="note">صوتك يعدّ ${w(v)} أصوات.</p>`:''}<button class="btn primary" id="rd">أنا ${nm(v)}، جاهز</button></div>`);
+    show(`<div class="pass">${hd()}<p class="note">مرّروا الهاتف إلى</p><div class="name av" ${avA(v)}>${nm(v)}</div>${w(v)>1?`<p class="note">صوتك يعدّ ${w(v)} أصوات. <b class="x3">×${w(v)}</b></p>`:''}<button class="btn primary" id="rd">أنا ${nm(v)}، جاهز</button></div>`);
     root.querySelector('#rd').onclick=()=>opts(cl.filter(n=>n!==v),`${nm(v)}، اختر من تصوّت ضده`,'أمتنع عن التصويت',t=>{ballots.set(v,t);if(edit||i+1>=voters.length)review();else turn(i+1)},hd())};
    const review=()=>{if(!chg){close();return}
     show(`<div class="pass">${hd()}<h2>اكتمل التصويت</h2><button class="btn primary" id="cl">إغلاق التصويت وعدّ الأصوات</button><div class="panel">${voters.map((v,i)=>{const t=ballots.get(v);return `<div class="row"><b>${nm(v)}</b><span class="note">${pub?(t?'← '+nm(t):'امتنع'):'صوّت'}</span><button class="btn small" data-i="${i}">تعديل</button></div>`}).join('')}</div></div>`);
@@ -697,25 +816,25 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></
      :nx.action==='revote'?`<div class="panel warn">تعادلت الأصوات بين: ${nx.candidates.map(nm).join('، ')}. تُعاد الجولة بينهم.</div>`
      :`<div class="panel warn">${res.status==='tie'?'تعادلت الأصوات بين: '+res.leaders.map(nm).join('، ')+'. ':'لم يصوّت أحد ضد أي لاعب. '}لا إقصاء اليوم.</div>`;
     const btn=nx.action==='eliminate'?`إقصاء ${nm(nx.target)}`:nx.action==='revote'?'إعادة التصويت':'متابعة';
-    show(`<div class="pass"><h2>نتيجة التصويت</h2>${msg}<button class="btn primary" id="go">${btn}</button><div class="panel">${rows.map(n=>`<div class="row"><b>${nm(n)}</b><span class="note">${res.counts[n]} صوت</span></div>`).join('')}${res.abstain?`<p class="note">امتنع ${res.abstain}.</p>`:''}</div>${pub?`<div class="panel"><b>من صوّت لمن</b>${bl.map(b=>`<div class="row"><span>${nm(b.voter)} ← ${b.target?nm(b.target):'امتنع'}</span></div>`).join('')}</div>`:''}</div>`);
-    if(nx.action==='revote'){c.audio.stop();c.audio.play('tie')}
+    show(`<div class="pass"><h2>نتيجة التصويت</h2>${res.status==='tie'?'<div class="bal" aria-hidden="true">⚖</div>':''}<div class="${res.status==='tie'?'tie':''}">${msg}</div><button class="btn primary" id="go">${btn}</button><div class="panel">${rows.map(n=>`<div class="row vr"><b class="av" ${avA(n)}>${nm(n)}</b><span class="note"><span class="cu" data-v="${res.counts[n]}">${res.counts[n]}</span> صوت</span><i class="bar" style="--w:${res.counts[n]/Math.max(1,res.max)}"></i></div>`).join('')}${res.abstain?`<p class="note">امتنع ${res.abstain}.</p>`:''}</div>${pub?`<div class="panel"><b>من صوّت لمن</b>${bl.map(b=>`<div class="row"><span class="av" ${avA(b.voter)}>${nm(b.voter)} ← ${b.target?nm(b.target):'امتنع'}</span></div>`).join('')}</div>`:''}</div>`);
+    root.querySelectorAll('.cu').forEach(cnt);if(nx.action==='revote'){c.audio.stop();c.audio.play('tie')}
     root.querySelector('#go').onclick=()=>{c.audio.stop();
      if(nx.action==='revote')return vote(2,nx.candidates);
      let rep=null;try{if(nx.action==='eliminate')rep=E.eliminateByVote(nx.target);else E.skipElimination()}catch(e){c.toast(e.message);return}
      save();rep?announce(rep,'نتيجة التصويت'):route()}};
-   stopVT();vtimer=setInterval(()=>{left--;const e=root.querySelector('#vtm');if(e)e.textContent=fmt(Math.max(left,0));if(left<=0){c.toast('انتهى وقت التصويت');close()}},1000);
+   stopVT();vtimer=setInterval(()=>{left--;ring('vtm',left,VT);const e=root.querySelector('#vtm');if(e)e.textContent=fmt(Math.max(left,0));if(left<=0){c.toast('انتهى وقت التصويت');close()}},1000);
    turn(0)};
   // ---- النهاية
   // ---- النهاية: النتيجة، أدوار الجميع، مجريات المباراة، وحفظها في السجل مرة واحدة فقط (recordedId).
-  const end=()=>{const s=S();let saved=!!s.recordedId;
+  const end=()=>{SC(null);const s=S();document.body.dataset.ph='end-'+s.winner;let saved=!!s.recordedId;
    if(!saved){const rec=buildRecord(s);if(Storage.addHistory(rec)){s.recordedId=rec.id;save();saved=true}}
    const f=fates(s),win=winners(s);
-   show(`<div class="pass"><h2>${WINNER_LABEL[s.winner]}</h2>${s.jokerWins.length?`<div class="panel">فوز شخصي للمهرج: ${s.jokerWins.map(nm).join('، ')}</div>`:''}<div class="panel">${s.players.map(p=>`<div class="row"><b>${nm(p.name)}</b>${win.has(p.name)?'<span class="badge">فائز</span>':''}<span class="note">${roleById(p.roleId).name} — ${p.alive?'حي':CAUSE_LABEL[f[p.name]?.cause]||'أُقصي'}</span></div>`).join('')}</div><details class="panel"><summary>مجريات المباراة</summary>${events(s).map(t=>`<p class="note">${nm(t)}</p>`).join('')}</details><p class="note">${saved?'حُفظت المباراة في سجل المباريات.':'تعذر حفظ المباراة في السجل (التخزين ممتلئ أو غير متاح).'}</p><a class="btn" href="#/history">سجل المباريات</a><button class="btn primary" id="nw">مباراة جديدة بنفس اللاعبين</button></div>`);
+   show(`<div class="pass"><div class="pts" aria-hidden="true">${pts(s.winner==='joker'?22:s.winner==='mafia'?18:14,{mafia:'em',citizens:'gd',joker:'cf'}[s.winner])}</div><h2>${WINNER_LABEL[s.winner]}</h2>${s.jokerWins.length?`<div class="panel">فوز شخصي للمهرج: ${s.jokerWins.map(nm).join('، ')}</div>`:''}<div class="panel">${s.players.map((p,k)=>`<div class="row fl" style="--i:${k}"><b class="av" ${avA(p.name)}>${nm(p.name)}</b>${win.has(p.name)?'<span class="badge">فائز</span>':''}<span class="note">${roleById(p.roleId).name} — ${p.alive?'حي':CAUSE_LABEL[f[p.name]?.cause]||'أُقصي'}</span></div>`).join('')}</div><details class="panel tl" open><summary>مجريات المباراة</summary>${events(s).map((t,k)=>`<p class="note ti" style="--i:${k}"><span class="ic">${ic(t)}</span><span>${nm(t)}</span></p>`).join('')}</details><p class="note">${saved?'حُفظت المباراة في سجل المباريات.':'تعذر حفظ المباراة في السجل (التخزين ممتلئ أو غير متاح).'}</p><a class="btn" href="#/history">سجل المباريات</a><button class="btn primary" id="nw">مباراة جديدة بنفس اللاعبين</button></div>`);
    if(endCues.length){seq(endCues);endCues=[]}
    root.querySelector('#nw').onclick=()=>{c.audio.stop();Storage.clearGame();Storage.clearMatch();E.reset();c.go('/create')}};
   const route=()=>{const s=S();if(s.phase==='ended')end();else if(s.pending.length)brave();else if(s.phase==='day')day();else night()};
   route();bindAudio(r,c);
-  return()=>{clearInterval(timer);stopVT();tok++;c.audio.stop()}}});
+  return()=>{clearInterval(timer);stopVT();tok++;c.audio.stop();delete document.body.dataset.ph}}});
 
 /* ==== js/ui/app.js ==== */
 views.game=gameView;
@@ -779,6 +898,7 @@ function setupEmbed(){
 
 /* ==== js/main.js ==== */
 // المنفرد: يعمل على الصفحة مباشرة. المضمَّن: داخل iframe بتوجيه في الذاكرة (انظر INTEGRATION.md).
+fxApply();document.addEventListener('visibilitychange',()=>document.body.classList.toggle('hid',document.hidden));
 if(isEmbedded())setupEmbed();else start();
 window.MafiaGame={start,stop,reset};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
