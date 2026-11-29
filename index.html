@@ -175,6 +175,41 @@ body[data-ph=end-joker]::before{opacity:1;background:radial-gradient(100% 50% at
 [data-fx=light] .k-kill,[data-fx=light] .k-vote{animation:evIn .4s both;animation-delay:calc(var(--i,0)*.5s)}
 [data-fx=light] .fl{animation-name:fade}[data-fx=light] .pts,[data-fx=off] .pts{display:none}
 [data-fx=light] .bal,[data-fx=light] .x3,[data-fx=light] .sword{animation:none}
+
+/* ===== المرحلة 9-ب: بطاقات الأدوار ===== */
+.rc{--c1:#5a1410;--c2:#8e2a20;--gl:rgba(180,69,58,.45);--sp:#e8683a;position:relative;width:100%;max-width:340px;margin:0 auto;padding:7px;border-radius:18px;background:var(--c1);color:#2a1d10;text-align:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.rc.t-citizens{--c1:#14284f;--c2:#24427a;--gl:rgba(230,178,76,.45);--sp:#f2c14e}.rc.t-solo{--c1:#3d2a5e;--c2:#6a4a9a;--gl:rgba(138,111,176,.5);--sp:#b79adb}
+.rc::before{content:"";position:absolute;inset:7px;border-radius:12px;background:radial-gradient(120% 90% at 50% 40%,#f6e9c9,#e2cb98 70%,#c9a972);box-shadow:inset 0 0 22px rgba(110,60,15,.5)}
+.rc>*{position:relative}
+.rc-crown{display:block;width:64px;height:34px;margin:10px auto 2px;fill:var(--c2)}
+.rc .rc-title{margin:6px 10px;padding:10px 8px;border-radius:10px;background:linear-gradient(var(--c2),var(--c1));color:#f6e9c9;font-size:1.7rem;line-height:1.2;border:2px solid #c9a24a;outline:1px solid rgba(230,178,76,.6);outline-offset:-6px;text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.rc-team{font-size:.95rem;font-weight:700;color:var(--c2);margin:6px 0}
+.rc-art{margin:2px 18px;position:relative}.rc-art::before{content:"";position:absolute;inset:8% 4%;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;background:var(--gl)}
+.rc-art svg{position:relative;display:block;width:100%;height:auto;max-height:150px}
+.rc p.rc-ab{margin:6px 14px;font-size:1.05rem;line-height:1.7;font-weight:700}
+.rc-rib{margin:8px 12px 0;padding:8px 6px;border-radius:8px;background:linear-gradient(var(--c2),var(--c1));color:#f6e9c9;font-size:.95rem;border:2px solid #c9a24a}
+.rc-vil{display:block;width:100%;height:34px;margin-top:6px;fill:var(--c1)}.rc-vil .w{fill:#f2b84a}
+.rc.mini .rc-title{font-size:1.05rem;padding:6px 4px;margin:8px 6px 2px}.rc.mini .rc-team{font-size:.75rem;margin:2px 0}.rc.mini .rc-art{margin:0 10px 8px}
+.card.rcb{background:none;border:0;padding:0;min-height:0;border-radius:18px}.card.rcb .rc{max-width:none}
+.rolecard.rcx{background:none;border:0;padding:0;width:100%;max-width:340px;margin:0 auto;border-radius:18px}
+.rolecard.rcx .rc-art svg{max-height:96px}.rolecard.rcx .rc-crown{height:26px;margin:6px auto 0}.rolecard.rcx .rc p.rc-ab{font-size:1rem;line-height:1.55}.rolecard.rcx .rc-vil{height:26px}
+.rc svg *{transform-box:fill-box;transform-origin:center}
+[data-fx=full] .sway{animation:rcsw 3s ease-in-out infinite alternate}[data-fx=full] .glint{animation:rcgl 3.2s ease-in-out infinite}
+[data-fx=full] .blink{animation:rcbl 3.4s ease-in-out infinite}[data-fx=full] .pulse{animation:rcpu 1.8s ease-in-out infinite}
+[data-fx=full] .drift{animation:rcdr 5s ease-in-out infinite alternate}[data-fx=full] .scan{animation:rcsc 4s ease-in-out infinite}
+[data-fx=full] .rc-vil .w{animation:flick 3s ease-in-out infinite alternate}.rc-vil .w:nth-child(2n){animation-delay:-1.1s}.rc-vil .w:nth-child(3n){animation-delay:-2s}
+[data-fx=full] .card.rcb{animation:rcin .4s both;animation-delay:calc(var(--i,0)*40ms)}
+html.hid .rc *,html.hid .card.rcb{animation-play-state:paused!important}
+@keyframes rcsw{to{transform:rotate(4deg)}}@keyframes rcgl{50%{opacity:.55}}@keyframes rcbl{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}@keyframes rcpu{50%{transform:scale(1.15)}}@keyframes rcdr{to{transform:translateX(5px)}}@keyframes rcsc{25%{transform:translate(8px,-6px)}60%{transform:translate(-7px,5px)}80%,100%{transform:none}}@keyframes rcin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.rvw{position:fixed;inset:0;z-index:50;display:flex;padding:16px;background:rgba(5,8,14,.88);overflow-y:auto}
+.rv-c{width:100%;max-width:340px;margin:auto;touch-action:pan-y;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s}
+[data-fx=full] .rv-c{animation:rcop .35s cubic-bezier(.2,.8,.2,1)}@keyframes rcop{from{opacity:0;scale:.85}}
+.rv-c .rc::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.25) 50%,transparent 60%);transform:translateX(var(--sx,-120%));pointer-events:none}
+.rv-x,.rv-n{position:fixed;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold-d);background:var(--stone);color:var(--gold);font-size:1.4rem}
+.rv-x{top:12px;inset-inline-start:12px}.rv-n{top:50%;left:6px}.rv-p{left:auto;right:6px}
+.rc .sp{position:absolute;left:50%;top:44%;width:7px;height:7px;border-radius:50%;background:var(--sp);box-shadow:0 0 6px var(--sp);display:none;pointer-events:none}
+[data-fx=full] .rolecard .sp{display:block;opacity:0;animation:rcsp 1.1s .45s ease-out both}
+@keyframes rcsp{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
 </style>
 </head>
 <body>
@@ -194,7 +229,7 @@ const SETTINGS_DEF=[
 {key:'voteSec',label:'مدة التصويت (ثانية)',type:'number',min:15,max:300,step:15,def:60},
 {key:'nightSec',label:'وقت اغتيال المافيا (ثانية)',type:'number',min:10,max:120,step:5,def:30,hint:'عند انتهاء الوقت يُعدّ الاختيار تخطياً بلا فعل.'},
 {key:'roleSec',label:'وقت باقي الأدوار الليلية (ثانية)',type:'number',min:5,max:60,step:1,def:10,hint:'يُطبَّق على كل بطاقة غير المافيا. الخطوة الوهمية تقصر عشوائياً حتى ثانيتين.'},
-{key:'closeSec',label:'مهلة إغماض العينين بين الأدوار الليلية (ثانية)',type:'number',min:0,max:15,step:1,def:4,hint:'تنتظر اللعبة هذه المدة بعد «التالي» قبل أن يبدأ صوت الدور التالي. صفر يلغي المهلة.'},
+{key:'closeSec',label:'مهلة إغماض العينين بين الأدوار الليلية (ثانية)',type:'number',min:0,max:15,step:1,def:2,hint:'تنتظر اللعبة هذه المدة بعد «التالي» قبل أن يبدأ صوت الدور التالي. صفر يلغي المهلة.'},
 {key:'vib',label:'الاهتزاز (كشف البطاقة، الإعلانات، آخر 5 ثوانٍ)',type:'toggle',def:true},
 {key:'wake',label:'إبقاء الشاشة مضاءة أثناء المباراة',type:'toggle',def:true},
 {key:'loneMafiaEarlyWin',label:'تفوز المافيا الوحيدة حين يبقى صالحان',type:'toggle',def:false},
@@ -225,7 +260,7 @@ const Storage={
 /* ==== المرحلة 9: مساعدات الواجهة ==== */
 // المؤثرات: full | light | off. إن لم يختر اللاعب شيئاً يُحترم prefers-reduced-motion تلقائياً.
 const fxGet=()=>Storage.fx()||(matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'full');
-const fxApply=()=>{document.documentElement.dataset.fx=fxGet()};
+const fxApply=()=>{document.documentElement.dataset.fx=fxGet()};document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
 // أفاتار: لون ثابت مشتق من الاسم فقط (لا علاقة له بالفريق)، والحرف عبر ::before فلا يتغير نص العنصر.
 const hue=n=>{let h=0;for(const ch of String(n))h=(h*31+ch.codePointAt(0))%360;return h};
 const avA=n=>`data-i="${esc([...String(n)][0]||'?')}" style="--h:${hue(n)}"`;
@@ -582,6 +617,41 @@ function buildRecord(S,{date=new Date().toISOString(),id=rid()}={}){
 }
 const stats=h=>({total:h.length,mafia:h.filter(x=>x.winner==='mafia').length,citizens:h.filter(x=>x.winner==='citizens').length,joker:h.filter(x=>x.winner==='joker').length});
 
+/* ==== المرحلة 9-ب: بطاقات الأدوار ==== */
+const RC_TAG={sheikh_mafia:'القائد الذي لا يُرى',silencer:'اللاعب المسكوت عنه لن يستطيع التحدث',mafia:'الليل يكشف الحقيقة',sheikh_citizens:'العين التي لا تنام',doctor:'حياة القرية بين يديك',brave:'شجاعة حتى اللحظة الأخيرة',good:'الدور الأساسي في القرية',mayor:'صوتٌ بثلاثة أصوات',sniper:'رصاصة واحدة تكفي',joker:'يضحك كثيراً من يضحك أخيراً'};
+const RC_ICON={
+sheikh_mafia:'<ellipse cx="60" cy="68" rx="46" ry="12" fill="#1c1a1a"/><g class="sway"><path d="M30 66c0-26 10-40 30-40s30 14 30 40z" fill="#2a2626"/><path d="M31 58h58v8H31z" fill="#b4322a"/></g><path class="glint" d="M44 22l4-14 12 8 12-8 4 14z" fill="#e0b04a"/>',
+silencer:'<circle cx="60" cy="50" r="38" fill="none" stroke="#b4322a" stroke-width="7"/><path d="M38 42h12l16-13v42L50 58H38z" fill="#1c1a1a"/><path d="M74 40q8 10 0 20M82 33q13 17 0 34" stroke="#1c1a1a" stroke-width="4" fill="none" stroke-linecap="round"/><path class="glint" d="M33 77L87 23" stroke="#b4322a" stroke-width="7" stroke-linecap="round"/>',
+mafia:'<ellipse cx="60" cy="48" rx="34" ry="8" fill="#1c1a1a"/><path d="M38 46c0-18 8-28 22-28s22 10 22 28z" fill="#2a2626"/><path d="M39 40h42v6H39z" fill="#b4322a"/><g class="glint"><path d="M12 80l40-16 4 9-38 15z" fill="#9aa3ad"/><path d="M12 80l-2 12 10 2 4-9z" fill="#9a5a2c"/><path d="M108 80L68 64l-4 9 38 15z" fill="#9aa3ad"/><path d="M108 80l2 12-10 2-4-9z" fill="#9a5a2c"/></g>',
+sheikh_citizens:'<path d="M80 12a38 38 0 1 0 0 76a30 30 0 1 1 0-76z" fill="#e0b04a"/><g class="blink"><ellipse cx="58" cy="50" rx="24" ry="12" fill="#f3e6c8" stroke="#14284f" stroke-width="3"/><circle cx="58" cy="50" r="7" fill="#24427a"/><circle cx="58" cy="50" r="3" fill="#0a0f17"/></g>',
+doctor:'<path d="M14 36q-6 24 12 50M106 36q6 24-12 50" stroke="#8a7a3a" stroke-width="5" fill="none"/><rect x="28" y="32" width="64" height="48" rx="6" fill="#f3e6c8" stroke="#1c1a1a" stroke-width="3"/><path d="M46 32v-8q0-4 4-4h20q4 0 4 4v8" fill="none" stroke="#1c1a1a" stroke-width="4"/><path class="pulse" d="M54 42h12v8h8v12h-8v8H54v-8h-8V50h8z" fill="#c0392b"/>',
+brave:'<g class="glint"><path d="M20 14l50 56-6 6L14 20z" fill="#d8c38a"/><path d="M100 14L50 70l6 6 50-56z" fill="#d8c38a"/></g><path d="M60 22l32 10v22q0 20-32 32Q28 74 28 54V32z" fill="#24427a" stroke="#e0b04a" stroke-width="4"/><path class="pulse" d="M60 36l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e0b04a"/>',
+good:'<g class="drift"><circle cx="24" cy="46" r="10" fill="#6d5a45"/><path d="M8 88q0-30 16-30t16 30z" fill="#6d5a45"/><circle cx="96" cy="46" r="10" fill="#6d5a45"/><path d="M80 88q0-30 16-30t16 30z" fill="#6d5a45"/></g><path d="M34 92q0-32 26-32t26 32z" fill="#3b3430"/><path d="M50 60h20l-3 8H53z" fill="#f3e6c8"/><circle cx="60" cy="44" r="13" fill="#c89a6a"/><path d="M42 40q4-18 18-18t18 18q-18-5-36 0z" fill="#8a5a36"/>',
+mayor:'<path d="M46 74l-8 22 22-9 22 9-8-22z" fill="#24427a"/><circle class="glint" cx="60" cy="44" r="32" fill="#e0b04a" stroke="#9c7524" stroke-width="4"/><circle cx="60" cy="44" r="24" fill="none" stroke="#9c7524" stroke-width="2"/><text x="60" y="58" font-size="38" text-anchor="middle" fill="#14284f">⚜</text>',
+sniper:'<circle cx="60" cy="50" r="36" fill="none" stroke="#1c1a1a" stroke-width="6"/><circle cx="60" cy="50" r="22" fill="none" stroke="#1c1a1a" stroke-width="2"/><g class="scan"><path d="M60 8v84M18 50h84" stroke="#1c1a1a" stroke-width="3"/><circle cx="60" cy="50" r="4" fill="#c0392b"/></g>',
+joker:'<g class="sway"><path d="M24 40L18 12l22 14 20-16 20 16 22-14-6 28z" fill="#6a4a9a"/><ellipse cx="60" cy="60" rx="32" ry="34" fill="#f3e6c8" stroke="#3d2a5e" stroke-width="3"/><path d="M40 52q6-8 14 0M66 52q6-8 14 0" stroke="#3d2a5e" stroke-width="4" fill="none"/><path d="M42 70q18 20 36 0" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="64" r="5" fill="#c0392b" opacity=".5"/><circle cx="80" cy="64" r="5" fill="#c0392b" opacity=".5"/></g>'};
+const rcCrown='<svg class="rc-crown" viewBox="0 0 64 34" aria-hidden="true"><path d="M4 30L2 8l16 12L32 2l14 18L62 8l-2 22z"/></svg>';
+const rcVil='<svg class="rc-vil" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V22l10-8 10 8v-6l12-10 12 10v8l10-6 10 6v-8l8-8 8 8v10l12-8 12 8v-6l10-10 10 10v14z"/><rect class="w" x="12" y="24" width="4" height="5"/><rect class="w" x="36" y="24" width="4" height="5"/><rect class="w" x="62" y="26" width="4" height="5"/><rect class="w" x="96" y="24" width="4" height="5"/><rect class="w" x="130" y="24" width="4" height="5"/><rect class="w" x="166" y="26" width="4" height="5"/></svg>';
+const rcSp=()=>Array.from({length:14},(_,k)=>{const a=k/14*6.283,d=70+(k%3)*30;return `<i class="sp" style="--x:${Math.round(Math.cos(a)*d)}px;--y:${Math.round(Math.sin(a)*d)}px"></i>`}).join('');
+// بطاقة دور واحدة من بيانات الدور: mini للشبكة (بلا قدرة)، burst لشرارة الكشف في الشاشة السرية فقط
+const roleCardHTML=(r,o={})=>{const T=o.mini?'div':'h2',art=`<div class="rc-art"><svg viewBox="0 0 120 100" aria-hidden="true">${RC_ICON[r.id]||''}</svg></div>`;
+ return `<div class="rc t-${r.team}${o.mini?' mini':''}">${o.burst?rcSp():''}${o.mini?'':rcCrown}<${T} class="rc-title">${r.name}</${T}><div class="rc-team">${TEAMS[r.team]}</div>${art}${o.mini?'':`<p class="rc-ab">${r.ability}</p><div class="rc-rib">${RC_TAG[r.id]||''}</div>${rcVil}`}</div>`};
+// عارض البطاقة الكاملة: ميلان ثلاثي الأبعاد (وضع «كاملة» فقط) وسحب أفقي للتنقل
+function roleViewer(host,i0,onClose){let i=i0;const v=document.createElement('div');v.className='rvw';v.setAttribute('role','dialog');v.setAttribute('aria-modal','true');
+ const full=()=>document.documentElement.dataset.fx==='full';
+ const draw=()=>{v.innerHTML=`<button class="rv-x" aria-label="إغلاق">✕</button><button class="rv-n" aria-label="التالي">‹</button><button class="rv-n rv-p" aria-label="السابق">›</button><div class="rv-c">${roleCardHTML(ROLES[i])}</div>`;
+  v.querySelector('.rv-x').onclick=close;v.querySelector('.rv-n').onclick=()=>go(1);v.querySelector('.rv-p').onclick=()=>go(-1);
+  const c=v.querySelector('.rv-c');let x0=null,raf=0;
+  const rst=()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');c.style.setProperty('--sx','-120%')};
+  c.onpointerdown=e=>{x0=e.clientX};
+  c.onpointermove=e=>{if(!full()||raf)return;raf=requestAnimationFrame(()=>{raf=0;const b=c.getBoundingClientRect(),px=(e.clientX-b.left)/b.width-.5,py=(e.clientY-b.top)/b.height-.5;c.style.setProperty('--ry',px*16+'deg');c.style.setProperty('--rx',-py*16+'deg');c.style.setProperty('--sx',px*240+'%')})};
+  c.onpointerleave=rst;c.onpointercancel=rst;
+  c.onpointerup=e=>{if(x0!=null&&Math.abs(e.clientX-x0)>60)go(e.clientX<x0?1:-1);x0=null;rst()}};
+ const go=d=>{i=(i+d+ROLES.length)%ROLES.length;draw()};
+ const key=e=>{if(e.key==='Escape')close()};
+ function close(){document.removeEventListener('keydown',key);v.remove();onClose&&onClose()}
+ document.addEventListener('keydown',key);host.appendChild(v);draw();v.querySelector('.rv-x').focus()}
+
 /* ==== js/ui/views.js ==== */
 const MIN=5,MAX=15;
 const lnk=(h,t,c='')=>`<a class="btn ${c}" href="#/${h}">${t}</a>`;
@@ -650,8 +720,8 @@ rules:()=>({title:'قواعد اللعبة',html:`<div class="panel"><h3>سير 
 <div class="panel"><h3>المواطن الشجاع والعمدة</h3><p>الشجاع يأخذ معه لاعباً عند إقصائه، وإن أخذ شجاعاً آخر تكمل السلسلة. العمدة يكشف بطاقته مرة واحدة خلال النقاش فيصير صوته ثلاثة.</p></div>
 ${lnk('gallery','أدوار اللعبة')}`}),
 
-gallery:()=>({title:'بطاقات الأدوار',html:`<p class="note">اضغط على البطاقة لعرض قدرتها.</p><div class="grid">${ROLES.map(r=>`<button class="card ${r.team}" aria-expanded="false"><div class="g">${r.glyph}</div><b>${r.name}</b><div class="t">${TEAMS[r.team]}</div><div class="ab">${r.ability}</div></button>`).join('')}</div>`,
- mount(r){r.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)})}}),
+gallery:()=>({title:'بطاقات الأدوار',html:`<p class="note">اضغط على البطاقة لعرضها كاملة.</p><div class="grid">${ROLES.map((r,i)=>`<button class="card rcb ${r.team}" style="--i:${i}" aria-expanded="false" aria-label="${r.name}">${roleCardHTML(r,{mini:true})}<div class="ab">${r.ability}</div></button>`).join('')}</div>`,
+ mount(r){const bs=[...r.querySelectorAll('.card')];bs.forEach((b,i)=>b.onclick=()=>{b.classList.add('open');b.setAttribute('aria-expanded','true');roleViewer(r,i,()=>bs.forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')}))})}}),
 
 settings:c=>({title:'الإعدادات',html:`<div class="panel"><label for="fx">المؤثرات البصرية</label><select id="fx"><option value="full">كاملة</option><option value="light">خفيفة</option><option value="off">بلا</option></select><p class="note">تُطبَّق فوراً وتُحفظ. «بلا» تعطّل كل الحركة.</p></div><div id="s"></div><div class="panel"><h3>اختبار الصوت</h3><p class="note">يشغّل كل حدث على حدة ويفحص وجود الملف في assets/audio/. </p><button class="btn small" id="chk">فحص الملفات</button><div id="al"></div></div>${audioBar(c)}
 <div class="panel"><button class="btn" id="rst">مسح البيانات المحفوظة</button></div>`,
@@ -702,7 +772,7 @@ pass:c=>({title:'كشف الأدوار',back:'/create',html:'<div id="p"></div>'
    const role=roleOf(i);
    if(st==='pass')p.innerHTML=`<div class="pass"><div class="pts" aria-hidden="true">${pts(8,'gd')}</div>${demo}<h2>مرّر الهاتف إلى</h2><div class="name av" ${avA(P[i].name)}>${esc(P[i].name)}</div><p class="note">لا ينظر أحد غيره إلى الشاشة.</p><button class="btn primary" id="ready">أنا جاهز</button></div>`;
    else if(st==='hold')p.innerHTML=`<div class="pass">${demo}<div class="name av" ${avA(P[i].name)}>${esc(P[i].name)}</div><div class="hold nosel" id="hold"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" pathLength="100"/></svg>اضغط مطولاً لكشف بطاقتك</div></div>`;
-   else p.innerHTML=`<div class="pass">${demo}<div class="rcw"><div class="rolecard flip t-${role.team}"><div class="g">${role.glyph}</div><h2>${role.name}</h2><p>${role.ability}</p></div></div><button class="btn primary" id="hide">إخفاء البطاقة</button></div>`;
+   else p.innerHTML=`<div class="pass">${demo}<div class="rcw"><div class="rolecard rcx flip t-${role.team}">${roleCardHTML(role,{burst:true})}</div></div><button class="btn primary" id="hide">إخفاء البطاقة</button></div>`;
    if(st==='pass')p.querySelector('#ready').onclick=()=>{st='hold';draw()};
    if(st==='shown')p.querySelector('#hide').onclick=next;
    if(st==='hold'){const h=p.querySelector('#hold');
@@ -783,7 +853,7 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="sc" c
    ok.onclick=()=>done(sel);root.querySelector('#sk')?.addEventListener('click',()=>done(null))};
   // ---- الليل
   // فاصل بعد «أغمض عينيك»: عدّ تنازلي صامت يمنح صاحب الدور وقتاً ليغمض عينيه قبل أن يبدأ صوت الدور التالي
-  const gap=fn=>{c.audio.stop();let left=Math.max(0,+S().settings.closeSec>=0?+S().settings.closeSec:4);if(!left){fn();return}
+  const gap=fn=>{c.audio.stop();let left=Math.max(0,+S().settings.closeSec>=0?+S().settings.closeSec:2);if(!left){fn();return}
    show(`<div class="pass"><div class="say">أغمض عينيك...</div><div class="timer" id="ct">${left}</div></div>`);
    const my=tok;timer=setInterval(()=>{left--;const e=root.querySelector('#ct');if(e)e.textContent=left;if(left<=0&&my===tok){clearInterval(timer);timer=null;fn()}},1000)};
   const night=()=>{if(S().phase==='idle'){E.startNight();save()}document.body.dataset.ph='night';flow=new NightFlow(S());step()};
