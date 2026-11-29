@@ -590,16 +590,20 @@ pass:c=>({title:'كشف الأدوار',back:'/create',html:'<div id="p"></div>'
 function buildNight(S){
  const has=r=>S.players.some(p=>p.roleId===r),liv=r=>S.players.filter(p=>p.alive&&p.roleId===r);
  const all=S.players.filter(p=>p.alive).map(p=>p.name),but=n=>all.filter(x=>x!==n);
- const st=[{t:'cue',cue:'nightStart'},{t:'cue',cue:'mafiaWake'},{t:'pick',key:'mafiaTarget',cue:'mafiaChoose',prompt:'اختاروا ضحيتكم',options:all},{t:'cue',cue:'mafiaSleep'}];
- const multi=(role,key,cue,prompt)=>{if(!has(role))return;st.push({t:'cue',cue});const L=liv(role);
-  if(!L.length)st.push({t:'pick',key,multi:true,prompt,options:all,dummy:true});
-  else L.forEach(p=>st.push({t:'pick',key,multi:true,prompt,options:all}))};
- multi('silencer','silencerTargets','silencerWake','اختر من تُسكته');
- multi('doctor','doctorTargets','doctorWake','اختر من تحميه');
+ // قائمتا الضحية والتسكيت بلا أسماء المافيا (والخطوة الوهمية لها القائمة نفسها فلا يُكشف شيء)
+ const nonMafia=S.players.filter(p=>p.alive&&!isMafia(p)).map(p=>p.name);
+ // خطوة نصية صامتة بعد انتهاء دور غير المافيا: لا تتقدم إلا بضغط اللاعب، ثم يبدأ الصوت التالي
+ const close=role=>({t:'close',role,text:`${roleById(role).name}: أنهيتَ دورك. اضغط «التالي» ثم أغمض عينيك.`});
+ const st=[{t:'cue',cue:'nightStart'},{t:'cue',cue:'mafiaWake'},{t:'pick',key:'mafiaTarget',cue:'mafiaChoose',prompt:'اختاروا ضحيتكم',options:nonMafia},{t:'cue',cue:'mafiaSleep'}];
+ const multi=(role,key,cue,prompt,opts)=>{if(!has(role))return;st.push({t:'cue',cue});const L=liv(role);
+  if(!L.length)st.push({t:'pick',key,multi:true,prompt,options:opts,dummy:true});
+  else L.forEach(p=>st.push({t:'pick',key,multi:true,prompt,options:opts}));st.push(close(role))};
+ multi('silencer','silencerTargets','silencerWake','اختر من تُسكته',nonMafia);
+ multi('doctor','doctorTargets','doctorWake','اختر من تحميه',all);
  if(has('sheikh_citizens')){st.push({t:'cue',cue:'detectiveWake'});const d=liv('sheikh_citizens')[0];
-  st.push({t:'pick',key:'detectiveTarget',prompt:'اختر من تحقق معه',options:d?but(d.name):all,dummy:!d})}
+  st.push({t:'pick',key:'detectiveTarget',prompt:'اختر من تحقق معه',options:d?but(d.name):all,dummy:!d});st.push(close('sheikh_citizens'))}
  if(has('sniper')){st.push({t:'cue',cue:'sniperWake'});const s=liv('sniper')[0],live=!!s&&!S.sniperUsed;
-  st.push({t:'pick',key:'sniperTarget',prompt:'هل تطلق الليلة؟ اختر هدفك أو تخطَّ',options:s?but(s.name):all,skip:true,dummy:!live})}
+  st.push({t:'pick',key:'sniperTarget',prompt:'هل تطلق الليلة؟ اختر هدفك أو تخطَّ',options:s?but(s.name):all,skip:true,dummy:!live});st.push(close('sniper'))}
  st.push({t:'cue',cue:'nightEnd'});return st;
 }
 class NightFlow{
@@ -643,6 +647,8 @@ const gameView=c=>({title:'المباراة',back:'/create',html:'<div id="g"></
    if(st.t==='cue'){show(`<div class="pass"><p class="note">الراوي</p><div class="say">${AUDIO_MAP[st.cue][1]}</div><button class="btn primary" id="nx">التالي</button></div>`);
     const my=tok;c.audio.play(st.cue).then(()=>{if(my===tok&&!c.audio.muted&&c.audio.status[st.cue]==='ok'){flow.next();step()}});
     root.querySelector('#nx').onclick=()=>{c.audio.stop();flow.next();step()}}
+   else if(st.t==='close'){show(`<div class="pass"><p class="note">الراوي</p><div class="say">${esc(st.text)}</div><button class="btn primary" id="nx">التالي</button></div>`);
+    root.querySelector('#nx').onclick=()=>{flow.next();step()}}
    else if(st.t==='pick'){const ns=+S().settings.nightSec>0?+S().settings.nightSec:0;opts(st.options,st.prompt,st.skip?'لن أطلق الليلة':'',v=>{flow.answer(v);step()},'',ns);if(st.cue)c.audio.play(st.cue)}
    else{show(`<div class="pass"><div class="say">${nm(st.target)}: ${st.result==='mafia'?'من المافيا':'ليس من المافيا'}</div><button class="btn primary" id="nx">التالي</button></div>`);
     c.audio.play(st.cue);root.querySelector('#nx').onclick=()=>{c.audio.stop();flow.next();step()}}};
